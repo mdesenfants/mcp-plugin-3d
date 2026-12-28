@@ -4,11 +4,15 @@
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/mdesenfants/mcp-plugin-3d)
 
-## MCP Tools
+## Why It Exists (LLM Guardrail)
 
-- `model3d_build` — Evaluate a declarative CSG tree (`box`, `sphere`, `cylinder`, `cone`, `torus`, `union`, `subtract`, `intersect`), return metrics + WebGL `/3d/view`, `/3d/stl`, and `/3d/obj` links
-- `model3d_measure` — Compute bounding box, volume, surface area, and PLA/PETG filament grams
-- `model3d_presets` — List built-in example specs (`l_bracket`, `spacer`, `open_box`, `hex_collar`)
+LLMs struggle with 3D coordinate transforms, boolean volume math, and printable mesh exports. This plugin evaluates CSG trees deterministically and returns WebGL previews plus downloadable `.stl`/`.obj` files.
+
+## MCP Tools & Examples
+
+- `model3d_build` — `{"label":"Spacer","spec":{"op":"subtract","children":[{"op":"cylinder","radius":10,"height":10},{"op":"cylinder","radius":4,"height":14}]}}`
+- `model3d_measure` — `{"spec":{"op":"box","size":[40,20,4]},"infill_pct":20}`
+- `model3d_presets` — `{}` (lists `l_bracket`, `spacer`, `open_box`, `hex_collar`)
 
 ## Endpoints
 
